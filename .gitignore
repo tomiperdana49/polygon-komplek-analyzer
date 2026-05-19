@@ -1,0 +1,25 @@
+# Virtual Environment
+venv/
+.venv/
+ENV/
+env/
+
+# Sensitive credentials
+.env
+
+# Local database fallbacks & database backups
+local_coverage_areas.json
+*.db
+*.sqlite
+
+# Python cache & temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+
+# Static downloaded map data
+*.kmz
+*.kml
+
