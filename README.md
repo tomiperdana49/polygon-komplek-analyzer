@@ -29,22 +29,22 @@ Sistem penganalisis dan pengecekan coverage area / komplek pelanggan Nusanet yan
 
 3. Konfigurasi kredensial Anda di dalam berkas `.env`:
    ```env
-   # MySQL Configuration (Nusanet db.mdn.nusa.net.id)
-   MYSQL_HOST=db.mdn.nusa.net.id
-   MYSQL_USER=ro_cdr
-   MYSQL_PASSWORD=your_password
-   MYSQL_DB=Nusanet
+   # MySQL Configuration
+   MYSQL_HOST=your_mysql_host
+   MYSQL_USER=your_mysql_user
+   MYSQL_PASSWORD=your_mysql_password
+   MYSQL_DB=your_mysql_db
    MYSQL_PORT=3306
 
-   # PostgreSQL Configuration (Local coverage_system)
-   PG_HOST=localhost
-   PG_USER=bagundal
-   PG_PASSWORD=BagundalAjo
-   PG_DB=coverage_system
+   # PostgreSQL Configuration
+   PG_HOST=your_postgres_host
+   PG_USER=your_postgres_user
+   PG_PASSWORD=your_postgres_password
+   PG_DB=your_postgres_db
    PG_PORT=5432
 
    # Google My Maps Default Map ID
-   GOOGLE_MYMAPS_MID=1cO41Yt3s5DGm9iT8UCFyNPPawDAb-Y0
+   GOOGLE_MYMAPS_MID=your_google_maps_mid
    ```
 
 ---
