@@ -2092,7 +2092,10 @@ HTML_TEMPLATE = r"""
                 const popupContent = `
                     <div style="min-width: 220px; font-family: var(--font-main);">
                         <div class="popup-title">
-                            <span>Cust ID: ${cust.CustServId}</span>
+                            <span style="cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;" onclick="copyToClipboard('${cust.CustServId}', this)" title="Klik untuk salin Cust ID">
+                                <span>Cust ID: ${cust.CustServId}</span>
+                                <i class="fa-regular fa-copy" style="font-size: 0.75rem; color: #818cf8; transition: color 0.2s;"></i>
+                            </span>
                             <span class="status-pill ${cust.status}">${cust.status}</span>
                         </div>
                         <div class="popup-row"><strong>Komplek:</strong> ${cust.komplek || 'N/A'}</div>
@@ -2132,7 +2135,10 @@ HTML_TEMPLATE = r"""
                 
                 card.innerHTML = `
                     <div class="customer-card-header">
-                        <span class="cust-serv-id">ID: ${cust.CustServId}</span>
+                        <span class="cust-serv-id" style="cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;" onclick="event.stopPropagation(); copyToClipboard('${cust.CustServId}', this)" title="Klik untuk salin Cust ID">
+                            <span>ID: ${cust.CustServId}</span>
+                            <i class="fa-regular fa-copy" style="font-size: 0.65rem; color: #818cf8; transition: color 0.2s;"></i>
+                        </span>
                         <span class="status-pill ${cust.status}">${cust.status}</span>
                     </div>
                     <div class="customer-address" title="${cust.installation_address || '-'}">
@@ -2317,6 +2323,23 @@ HTML_TEMPLATE = r"""
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+        }
+
+        // Global Clipboard Copier with visual feedback
+        function copyToClipboard(text, element) {
+            navigator.clipboard.writeText(text).then(() => {
+                const icon = element.querySelector('i');
+                if (icon) {
+                    icon.className = 'fa-solid fa-circle-check';
+                    icon.style.color = '#10b981'; // Green checkmark
+                    setTimeout(() => {
+                        icon.className = 'fa-regular fa-copy';
+                        icon.style.color = '#818cf8';
+                    }, 1500);
+                }
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
         }
 
         // Sync boundaries with Google My Maps dynamically
